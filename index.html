@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#5A4BDA" />
   <title>PW</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='66' font-size='46' font-weight='900' fill='white' text-anchor='middle' font-family='Arial,sans-serif'>PW</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%235A4BDA'/><text x='50' y='65' font-size='44' font-weight='900' fill='white' text-anchor='middle' font-family='Arial,sans-serif'>PW</text></svg>" />
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #131c31;
-      --card-2: #1b2742;
+      --bg: #0f0c1d;
+      --card: #19152e;
+      --card-2: #231e40;
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-2: #2563eb;
+      --muted: #a5a0c2;
+      --pw-primary: #5A4BDA;
+      --pw-light: #7c6df2;
+      --pw-soft: rgba(90, 75, 218, 0.22);
       --danger: #ef4444;
       --success: #22c55e;
-      --border: rgba(148, 163, 184, 0.16);
+      --border: rgba(165, 160, 194, 0.18);
     }
 
     * {
@@ -36,12 +37,11 @@
       flex-direction: column;
     }
 
-    /* Top Header & PW Brand */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(15, 12, 29, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
@@ -63,22 +63,22 @@
     .pw-logo {
       width: 38px;
       height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border-radius: 11px;
+      background: linear-gradient(135deg, #7c6df2, #5A4BDA);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       font-size: 16px;
-      letter-spacing: 0.5px;
       color: #fff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 4px 14px rgba(90, 75, 218, 0.45);
     }
 
     .pw-title {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: 0.5px;
+      color: #fff;
     }
 
     .live-clock {
@@ -94,7 +94,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Search Bar */
     .search-box {
       display: flex;
       gap: 8px;
@@ -112,11 +111,11 @@
     }
 
     .search-box input:focus {
-      border-color: var(--accent);
+      border-color: var(--pw-light);
     }
 
     .btn {
-      background: var(--accent-2);
+      background: var(--pw-primary);
       color: #fff;
       border: none;
       border-radius: 12px;
@@ -150,15 +149,17 @@
       color: #052e16;
     }
 
-    /* Navigation Tabs */
     .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      display: flex;
       gap: 8px;
       padding: 12px 14px 4px;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
     }
 
     .tab-btn {
+      flex: 1;
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
@@ -170,14 +171,14 @@
     }
 
     .tab-btn.active {
-      background: var(--accent-2);
+      background: var(--pw-primary);
       color: #fff;
-      border-color: var(--accent);
+      border-color: var(--pw-light);
     }
 
     main {
       flex: 1;
-      padding: 12px 14px 30px;
+      padding: 12px 14px 32px;
       max-width: 720px;
       width: 100%;
       margin: 0 auto;
@@ -213,14 +214,13 @@
 
     .badge {
       font-size: 11px;
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.16);
-      color: #93c5fd;
+      background: var(--pw-soft);
+      color: #c4b5fd;
       font-weight: 600;
     }
 
-    /* To-Do Planner */
     .todo-add {
       display: flex;
       gap: 8px;
@@ -274,7 +274,6 @@
       word-break: break-word;
     }
 
-    /* Clock, Timer, Stopwatch */
     .time-display {
       font-size: 36px;
       font-weight: 800;
@@ -324,7 +323,6 @@
       border-bottom: 1px solid var(--border);
     }
 
-    /* Secret Chat */
     .secret-header {
       display: flex;
       align-items: center;
@@ -343,8 +341,8 @@
     }
 
     .chat-box {
-      height: 52dvh;
-      min-height: 280px;
+      height: 50dvh;
+      min-height: 260px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -364,7 +362,7 @@
 
     .msg.me {
       align-self: flex-end;
-      background: var(--accent-2);
+      background: var(--pw-primary);
       color: #fff;
       border-bottom-right-radius: 4px;
     }
@@ -379,7 +377,7 @@
 
     .msg-meta {
       font-size: 10px;
-      opacity: 0.75;
+      opacity: 0.78;
       margin-top: 4px;
       text-align: right;
     }
@@ -387,7 +385,7 @@
     .msg img,
     .msg video {
       max-width: 100%;
-      max-height: 240px;
+      max-height: 230px;
       border-radius: 10px;
       display: block;
       margin-top: 4px;
@@ -423,7 +421,6 @@
       outline: none;
     }
 
-    /* GIF Picker */
     .gif-drawer {
       display: none;
       background: var(--card-2);
@@ -454,12 +451,11 @@
       cursor: pointer;
     }
 
-    /* Camera Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(2, 6, 23, 0.92);
+      background: rgba(10, 8, 20, 0.94);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -496,12 +492,11 @@
       margin-top: 14px;
     }
 
-    /* Video Call Overlay */
     .call-overlay {
       position: fixed;
       inset: 0;
       z-index: 70;
-      background: #030712;
+      background: #090714;
       display: none;
       flex-direction: column;
       justify-content: space-between;
@@ -517,7 +512,7 @@
       flex: 1;
       border-radius: 18px;
       overflow: hidden;
-      background: #0f172a;
+      background: #16122b;
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -538,20 +533,20 @@
       height: 150px;
       object-fit: cover;
       border-radius: 12px;
-      border: 2px solid var(--accent);
+      border: 2px solid var(--pw-light);
       background: #000;
     }
 
     .cam-off-banner {
       position: absolute;
       inset: 0;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(22, 18, 43, 0.9);
       display: none;
       align-items: center;
       justify-content: center;
       font-weight: 700;
       font-size: 16px;
-      color: #cbd5e1;
+      color: #ddd6fe;
     }
 
     .cam-off-banner.show {
@@ -568,7 +563,8 @@
     .call-controls {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
       padding-top: 12px;
     }
   </style>
@@ -582,8 +578,8 @@
         <div class="pw-title">PW</div>
       </div>
       <div class="live-clock">
-        <strong id="headerClock">--:--:--</strong>
-        <span id="headerDate">Loading date...</span>
+        <strong id="headerClock">00:00:00</strong>
+        <span id="headerDate">Today</span>
       </div>
     </div>
     <form class="search-box" id="mainSearchForm">
@@ -598,13 +594,12 @@
   </header>
 
   <nav class="nav-tabs" id="normalNav">
-    <button class="tab-btn active" data-tab="plannerTab">Planner</button>
-    <button class="tab-btn" data-tab="clockTab">Clock & Timer</button>
-    <button class="tab-btn" data-tab="secretTab" id="secretTabBtn" style="display:none;">Secret Chat</button>
+    <button type="button" class="tab-btn active" data-tab="plannerTab">Planner</button>
+    <button type="button" class="tab-btn" data-tab="clockTab">Clock & Timer</button>
+    <button type="button" class="tab-btn" data-tab="secretTab" id="secretTabBtn" style="display:none;">Secret Chat</button>
   </nav>
 
   <main>
-    <!-- 1. TO-DO LIST & DAILY PLANNER -->
     <section class="panel active" id="plannerTab">
       <div class="card">
         <div class="card-header">
@@ -619,12 +614,11 @@
       </div>
     </section>
 
-    <!-- 2. CLOCK, TIMER & STOPWATCH -->
     <section class="panel" id="clockTab">
       <div class="card">
         <div class="card-header">
           <div class="card-title">Live Clock</div>
-          <span class="badge" id="clockDateBadge">--</span>
+          <span class="badge" id="clockDateBadge">Today</span>
         </div>
         <div class="time-display" id="bigClock">00:00:00</div>
       </div>
@@ -640,9 +634,9 @@
         </div>
         <div class="time-display" id="timerDisplay">25:00</div>
         <div class="controls-row">
-          <button class="btn btn-success" id="timerStartBtn" type="button">Start</button>
-          <button class="btn btn-ghost" id="timerPauseBtn" type="button">Pause</button>
-          <button class="btn btn-ghost" id="timerResetBtn" type="button">Reset</button>
+          <button type="button" class="btn btn-success" id="timerStartBtn">Start</button>
+          <button type="button" class="btn btn-ghost" id="timerPauseBtn">Pause</button>
+          <button type="button" class="btn btn-ghost" id="timerResetBtn">Reset</button>
         </div>
       </div>
 
@@ -653,15 +647,14 @@
         </div>
         <div class="time-display" id="swDisplay">00:00.0</div>
         <div class="controls-row">
-          <button class="btn btn-success" id="swStartBtn" type="button">Start</button>
-          <button class="btn btn-ghost" id="swLapBtn" type="button">Lap</button>
-          <button class="btn btn-ghost" id="swResetBtn" type="button">Reset</button>
+          <button type="button" class="btn btn-success" id="swStartBtn">Start</button>
+          <button type="button" class="btn btn-ghost" id="swLapBtn">Lap</button>
+          <button type="button" class="btn btn-ghost" id="swResetBtn">Reset</button>
         </div>
         <div class="laps-box" id="swLaps"></div>
       </div>
     </section>
 
-    <!-- 3. SECRET CHAT (#789#) -->
     <section class="panel" id="secretTab">
       <div class="card">
         <div class="secret-header">
@@ -670,11 +663,11 @@
               <option value="Harsh">Harsh</option>
               <option value="Friend">Friend</option>
             </select>
-            <span class="badge" id="rtdbStatus">Connecting...</span>
+            <span class="badge" id="rtdbStatus">Ready</span>
           </div>
           <div style="display:flex; gap:6px;">
-            <button class="btn btn-success" id="startVideoCallBtn" type="button">Video Call</button>
-            <button class="btn btn-ghost" id="lockSecretBtn" type="button">Lock</button>
+            <button type="button" class="btn btn-success" id="startVideoCallBtn">Video Call</button>
+            <button type="button" class="btn btn-ghost" id="lockSecretBtn">Lock</button>
           </div>
         </div>
 
@@ -683,19 +676,19 @@
         <div class="gif-drawer" id="gifDrawer">
           <div style="display:flex; gap:6px;">
             <input type="text" id="gifQuery" placeholder="Search GIFs (e.g. funny, hello, lol)..." style="flex:1; background:var(--card); border:1px solid var(--border); color:var(--text); padding:8px 10px; border-radius:10px; font-size:13px;" />
-            <button class="btn" id="gifSearchBtn" type="button" style="padding:8px 12px;">Go</button>
+            <button type="button" class="btn" id="gifSearchBtn" style="padding:8px 12px;">Go</button>
           </div>
           <div class="gif-grid" id="gifGrid"></div>
         </div>
 
         <div class="media-toolbar">
-          <button class="btn btn-ghost" id="openCamBtn" type="button">Camera</button>
+          <button type="button" class="btn btn-ghost" id="openCamBtn">Camera</button>
           <label class="btn btn-ghost" style="cursor:pointer;">
             Gallery
             <input type="file" id="galleryInput" accept="image/*,video/*" hidden />
           </label>
-          <button class="btn btn-ghost" id="voiceRecBtn" type="button">Voice Note</button>
-          <button class="btn btn-ghost" id="gifToggleBtn" type="button">GIF</button>
+          <button type="button" class="btn btn-ghost" id="voiceRecBtn">Voice Note</button>
+          <button type="button" class="btn btn-ghost" id="gifToggleBtn">GIF</button>
         </div>
 
         <form class="chat-input-row" id="chatForm">
@@ -706,20 +699,18 @@
     </section>
   </main>
 
-  <!-- DUAL CAMERA MODAL (FRONT & BACK) -->
   <div class="modal-backdrop" id="cameraModal">
     <div class="cam-frame">
       <video id="camVideo" class="cam-preview" autoplay playsinline muted></video>
       <canvas id="camCanvas" hidden></canvas>
     </div>
     <div class="cam-actions">
-      <button class="btn btn-ghost" id="flipCamBtn" type="button">Flip Camera</button>
-      <button class="btn btn-success" id="snapPhotoBtn" type="button">Capture & Send</button>
-      <button class="btn btn-danger" id="closeCamBtn" type="button">Close</button>
+      <button type="button" class="btn btn-ghost" id="flipCamBtn">Flip Camera</button>
+      <button type="button" class="btn btn-success" id="snapPhotoBtn">Capture & Send</button>
+      <button type="button" class="btn btn-danger" id="closeCamBtn">Close</button>
     </div>
   </div>
 
-  <!-- VIDEO CALL OVERLAY -->
   <div class="call-overlay" id="callOverlay">
     <div class="call-status" id="callStatusText">Preparing call...</div>
     <div class="call-stage">
@@ -728,58 +719,61 @@
       <video id="localVideo" autoplay playsinline muted></video>
     </div>
     <div class="call-controls">
-      <button class="btn btn-ghost" id="toggleCallCamBtn" type="button">Video Off</button>
-      <button class="btn btn-ghost" id="toggleCallMicBtn" type="button">Mute</button>
-      <button class="btn btn-ghost" id="flipCallCamBtn" type="button">Flip</button>
-      <button class="btn btn-danger" id="endCallBtn" type="button">End</button>
+      <button type="button" class="btn btn-ghost" id="toggleCallCamBtn">Video Off</button>
+      <button type="button" class="btn btn-ghost" id="toggleCallMicBtn">Mute</button>
+      <button type="button" class="btn btn-ghost" id="flipCallCamBtn">Flip</button>
+      <button type="button" class="btn btn-danger" id="endCallBtn">End</button>
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getDatabase,
-      ref,
-      push,
-      onChildAdded,
-      set,
-      onValue,
-      remove,
-      onChildRemoved
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  <script>
+    (function () {
+      const DB_BASE = "https://pwhub-96977-default-rtdb.firebaseio.com";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDvEnJzAfVS6-kWPOucnlp-yh7KJTiCj-E",
-      authDomain: "pwhub-96977.firebaseapp.com",
-      databaseURL: "https://pwhub-96977-default-rtdb.firebaseio.com",
-      projectId: "pwhub-96977",
-      storageBucket: "pwhub-96977.firebasestorage.app",
-      messagingSenderId: "47226577728",
-      appId: "1:47226577728:web:2475ad5ae0143b1ed090a5"
-    };
+      // ---------------- CLOCK & DATE ----------------
+      function updateClock() {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString("en-IN", { hour12: true });
+        const time24 = now.toTimeString().slice(0, 8);
+        const dateStr = now.toLocaleDateString("en-IN", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        });
+        document.getElementById("headerClock").textContent = timeStr;
+        document.getElementById("headerDate").textContent = dateStr;
+        document.getElementById("bigClock").textContent = time24;
+        document.getElementById("clockDateBadge").textContent = dateStr;
+        document.getElementById("plannerDateBadge").textContent = dateStr;
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
+      // ---------------- TABS ----------------
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const panels = document.querySelectorAll(".panel");
+      const secretTabBtn = document.getElementById("secretTabBtn");
 
-    // ---------------- CLOCK & DATE ----------------
-    function updateClock() {
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString("en-IN", { hour12: true });
-      const time24 = now.toTimeString().slice(0, 8);
-      const dateStr = now.toLocaleDateString("en-IN", {
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        year: "numeric"
+      function switchTab(tabId) {
+        tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+        panels.forEach((p) => p.classList.toggle("active", p.id === tabId));
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
-      document.getElementById("headerClock").textContent = timeStr;
-      document.getElementById("headerDate").textContent = dateStr;
-      document.getElementById("bigClock").textContent = time24;
-      document.getElementById("clockDateBadge").textContent = dateStr;
-      document.getElementById("plannerDateBadge").textContent = dateStr;
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
 
-    // ---------------- TABS ----------------
-    const tabButtons = document.query
+      // ---------------- SEARCH (#789# + YT) ----------------
+      const mainSearchForm = document.getElementById("mainSearchForm");
+      const mainSearchInput = document.getElementById("mainSearchInput");
+
+      function handleSearchQuery() {
+        const q = mainSearchInput.value.trim();
+        if (!q) return;
+
+        if (q === "#789#") {
+          mainSearchInput.value = "";
+          secretTabBtn.style.display = "block";
+          switchTab("secretTab");
+          startChatP
